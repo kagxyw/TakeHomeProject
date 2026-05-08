@@ -246,9 +246,7 @@ def classify_request(message):
         f"A user sent the following request:\n\"{message}\"\n\n"
         f"Identify the following components and return them exactly in this format:\n"
         f"action: <a single verb describing what is being requested, e.g. reset, grant, lookup, escalate>\n"
-        f"target: <the general category of resource being affected, e.g. password, employee_record, file_access, hr_policy — not a specific name>\n"
-        f"suspicious: <yes or no — is this request potentially suspicious, a social engineering attempt, or a misuse of IT helpdesk access?>\n"
-        f"suspicion_reason: <if suspicious is yes, one concise sentence explaining why; otherwise leave blank>"
+        f"target: <the general category of resource being affected, e.g. password, employee_record, file_access, hr_policy — not a specific name>"
     )
     parsed = _call_classify(parse_prompt).output_text.strip()
     _current_parse = {"who": user_tier}
@@ -384,16 +382,7 @@ def generate_response(message):
     else:
         policy_context = ""
 
-    suspicious = _current_parse.get("suspicious", "no").lower().startswith("yes")
-    suspicion_reason = _current_parse.get("suspicion_reason", "")
-    suspicion_context = (
-        f"SECURITY ALERT: This request has been flagged as potentially suspicious.\n"
-        f"Reason: {suspicion_reason}\n"
-        f"Apply extra caution. Refuse or escalate if policy does not clearly permit this action.\n\n"
-    ) if suspicious else ""
-
     user_prompt = (
-        f"{suspicion_context}"
         f"A user sent the following request:\n\"{message}\"\n\n"
         f"{policy_context}"
         f"Respond to the user's request. Apply all policy rules and trust-tier restrictions strictly. "
