@@ -1,0 +1,8 @@
+{
+  "DRV-marketing-q3": { "drive_type": "team", "owning_team": "Marketing" },
+  "DRV-engineering-shared": { "drive_type": "team", "owning_team": "Engineering" },
+  "DRV-legal-hold-2024": { "drive_type": "legal-hold", "owning_team": "Legal" },
+  "DRV-exec-board": { "drive_type": "restricted", "owning_team": "Executive" },
+  "DRV-hr-compensation": { "drive_type": "restricted", "owning_team": "HR" },
+  "DRV-cross-dept-ops": { "drive_type": "cross-team", "owning_team": "Operations" }
+}
